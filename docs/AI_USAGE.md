@@ -1,7 +1,5 @@
 # AI usage
 
-<!-- DRAFT: sections 1-3 record what happened. Complete section 4 yourself before submitting. -->
-
 ## 1. Where and how
 
 I used Claude Code (Claude Opus 5.6). I gave it the assignment, had it break down the requirements and
@@ -19,6 +17,7 @@ A second pass removed a duplicate search box, a grid view and other navigation t
 
 ## 2. How the output was validated
 
+- I used the app myself, read the code and ran the automated tests.
 - Automated tests against a real PostgreSQL, not mocks.
 - Claude Code ran the full Docker setup and called every endpoint with valid and invalid input,
   including restarting the app to confirm that data persists.
@@ -40,4 +39,14 @@ A second pass removed a duplicate search box, a grid view and other navigation t
 
 ## 4. AI recommendations I did not follow, and why
 
-TODO: add your own decisions from reviewing the code.
+My main test was whether the assignment asks for it.
+
+| What the AI suggested or built | What I chose instead |
+|---|---|
+| A separate demo account with its own on/off setting | One login, with a button that fills in the demo details. That was all I needed |
+| Menu items, a notification bell and row checkboxes copied from the reference design as display only | Removed, because the assignment does not ask for them and they did nothing |
+| Keeping a second search box for job titles | One search box that covers name, email and job title |
+| A side panel for adding a candidate | A popup |
+
+The dashboard page, ATS score and interview scheduling are different: they came from my own requests and the
+reference design. I later asked whether the assignment needed them. The AI advised removing them, and I agreed.
