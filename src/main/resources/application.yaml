@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: candidate-service
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    # logServerErrorDetail=false: PostgreSQL error details contain row values
+    # (e.g. the duplicate email), which must not end up in the logs.
+    # socketTimeout (seconds): give up if the database stops answering in the middle of a query.
+    # Raise it before running a migration that takes longer than this.
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5439}/candidates?logServerErrorDetail=false&socketTimeout=10
+    username: candidates
+    password: ${DB_PASSWORD}
+    hikari:
+      # Fail fast when the database is down, instead of the default 30 seconds.
+      connection-timeout: 3000
+      validation-timeout: 2000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema
+    properties:
+      # Loads the skills of a whole page in one query instead of one per candidate.
+      hibernate.default_batch_fetch_size: 100
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+  jackson:
+    deserialization:
+      accept-float-as-int: false # reject 3.7 years instead of silently storing 3
+  security:
+    user:
+      name: ${API_USERNAME}
+      password: ${API_PASSWORD}
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
