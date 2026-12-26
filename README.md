@@ -20,7 +20,7 @@ The API is at http://localhost:8080/api/v1/candidates, with interactive docs at
 http://localhost:8080/swagger-ui.html. The login is `demo` / `demo`, set by `API_USERNAME` and
 `API_PASSWORD` in `.env`; change it before storing real candidate data.
 
-The web UI is in a separate repository, `candidate-ui`. Start this API first, then follow its README.
+The web UI is in a separate repository, [candidate-ui](https://github.com/ishasachan/candidate-ui). Start this API first, then follow its README.
 
 To add six sample candidates:
 
