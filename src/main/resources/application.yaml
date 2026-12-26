@@ -8,8 +8,8 @@ spring:
     # (e.g. the duplicate email), which must not end up in the logs.
     # socketTimeout (seconds): give up if the database stops answering in the middle of a query.
     # Raise it before running a migration that takes longer than this.
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5439}/candidates?logServerErrorDetail=false&socketTimeout=10
-    username: candidates
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5439}/${DB_NAME:candidates}?logServerErrorDetail=false&socketTimeout=10
+    username: ${DB_USER:candidates}
     password: ${DB_PASSWORD}
     hikari:
       # Fail fast when the database is down, instead of the default 30 seconds.
@@ -36,6 +36,7 @@ spring:
       password: ${API_PASSWORD}
 
 server:
+  port: ${PORT:8080} # hosting platforms choose the port
   shutdown: graceful
 
 management:
