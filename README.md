@@ -7,6 +7,15 @@ Java 21 · Spring Boot 4 · PostgreSQL 17 · Flyway · Testcontainers
 - [Design document](docs/DESIGN.md), including how it would scale
 - [AI usage](docs/AI_USAGE.md)
 
+## Live demo
+
+- App: https://isha-candidate-ui.onrender.com (select **Use demo login**, then **Log in**)
+- API docs: https://isha-candidate-service.onrender.com/swagger-ui.html (login `demo` / `demo`)
+
+The demo runs on free hosting and sleeps when unused, so the first load can take a few minutes. It holds sample
+data only.
+The hosting setup is in `render.yaml`.
+
 ## Run it
 
 You need Docker.
